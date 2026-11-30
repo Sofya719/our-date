@@ -1,1 +1,196 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выбираем дату ☺️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f8eee9, #eee9f5);
+  color: #51464b;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  background: #fffdfa;
+  border-radius: 25px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 12px 40px #75616a20;
+}
+
+.emoji {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: normal;
+  margin: 8px 0 12px;
+}
+
+p {
+  color: #8a7d80;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 22px 0 8px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e5d9d8;
+  border-radius: 12px;
+  background: #fff;
+  color: #51464b;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: #b99aa4;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.note {
+  font-size: 12px;
+  color: #b2a5a6;
+  margin-top: 20px;
+}
+
+#result {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+
+  <div class="emoji">☕</div>
+
+  <h1>Ну что, определимся с датой?</h1>
+
+  <p>
+    Предлагаю выбрать удобный день и время
+    для нашей встречи ☺️
+  </p>
+
+  <label for="date">Выбери дату</label>
+  <input type="date" id="date">
+
+  <label for="time">Выбери время</label>
+  <input type="time" id="time">
+
+  <button onclick="sendDate()">
+    Отправить мой выбор →
+  </button>
+
+  <div class="note">
+    Небольшой организационный момент :)
+  </div>
+
+</div>
+
+<div class="card" id="result">
+
+  <div class="emoji">✨</div>
+
+  <h1>Отличный выбор!</h1>
+
+  <p>Осталось отправить дату Софье ☺️</p>
+
+  <button onclick="openTelegram()">
+    Отправить в Telegram →
+  </button>
+
+</div>
+
+<script>
+
+let selectedDate = "";
+let selectedTime = "";
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+function sendDate() {
+
+  selectedDate = dateInput.value;
+  selectedTime = document.getElementById("time").value;
+
+  if (!selectedDate || !selectedTime) {
+    alert("Выбери, пожалуйста, дату и время 😊");
+    return;
+  }
+
+  document.getElementById("main").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+}
+
+function openTelegram() {
+
+  const parts = selectedDate.split("-");
+
+  const formattedDate =
+    `${parts[2]}.${parts[1]}.${parts[0]}`;
+
+  const message =
+    `Привет! Я выбрал дату для нашего свидания ☺️\n\n` +
+    `Дата: ${formattedDate}\n` +
+    `Время: ${selectedTime}`;
+
+  const url =
+    "https://t.me/pimpikitik?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
+
